@@ -1,0 +1,8 @@
+[build]
+  # Netlify sets URL to the site's live address. Set NEXT_PUBLIC_SITE_URL in
+  # the Netlify dashboard to override it, for example with a custom domain.
+  command = "NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL:-$URL} npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
