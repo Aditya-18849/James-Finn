@@ -45,7 +45,7 @@ export function Tilt({
       {children}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[radial-gradient(34rem_circle_at_var(--gx,50%)_var(--gy,50%),rgb(255_255_255/0.13),transparent_62%)] opacity-(--sheen,0) transition-opacity duration-500"
+        className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[radial-gradient(34rem_circle_at_var(--gx,50%)_var(--gy,50%),rgb(255_255_255/0.45),transparent_62%)] opacity-(--sheen,0) transition-opacity duration-500"
       />
     </div>
   );

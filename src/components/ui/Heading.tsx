@@ -14,9 +14,9 @@ export function SectionHeading({
 }) {
   return (
     <div className={className}>
-      <h2 className={`display ${size} reveal text-white`}>{children}</h2>
+      <h2 className={`display ${size} reveal text-ink`}>{children}</h2>
       {lead ? (
-        <p className="reveal mt-7 max-w-[52ch] text-lg leading-relaxed text-pretty text-silver md:text-xl md:leading-relaxed">
+        <p className="reveal mt-7 max-w-[52ch] text-lg leading-relaxed text-pretty text-muted md:text-xl md:leading-relaxed">
           {lead}
         </p>
       ) : null}

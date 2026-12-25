@@ -7,7 +7,7 @@ import { CompareSlider, type CompareImage } from "./CompareSlider";
 
 function Badge({ children }: { children: ReactNode }) {
   return (
-    <span className="pointer-events-none absolute top-4 left-4 rounded-[2px] bg-black/80 px-3 py-1.5 text-sm text-white">
+    <span className="pointer-events-none absolute top-4 left-4 rounded-full bg-black/80 px-3 py-1.5 text-sm text-white">
       {children}
     </span>
   );
@@ -50,7 +50,7 @@ export function CompareCard({
         <CompareSlider
           {...slider}
           sizes="(min-width: 768px) 52vw, 92vw"
-          className={imageClassName}
+          className={`rounded-3xl ${imageClassName}`}
         />
         {badge ? <Badge>{badge}</Badge> : null}
         <button
@@ -61,7 +61,7 @@ export function CompareCard({
             lockScroll(true);
             dialog.current?.showModal();
           }}
-          className="absolute top-3 right-3 grid size-11 cursor-pointer place-items-center rounded-[2px] bg-black/75 text-white transition-colors hover:bg-white hover:text-black"
+          className="absolute top-3 right-3 grid size-11 cursor-pointer place-items-center rounded-full bg-black/75 text-white transition-colors hover:bg-white hover:text-black"
         >
           <Maximize2 aria-hidden strokeWidth={1.75} className="size-5" />
         </button>
@@ -75,19 +75,19 @@ export function CompareCard({
           setOpen(false);
           lockScroll(false);
         }}
-        className="m-auto h-dvh max-h-none w-full max-w-none bg-transparent p-4 text-white md:p-10"
+        className="m-auto h-dvh max-h-none w-full max-w-none bg-transparent p-4 text-white [--focus:#fff] md:p-10"
       >
         {open ? (
           <div className="flex h-full flex-col gap-4">
             <div className="flex items-center justify-between gap-4">
-              <p className="font-display text-3xl leading-none uppercase">
+              <p className="text-2xl leading-none font-bold tracking-tight">
                 {title}
               </p>
               <button
                 type="button"
                 aria-label="Close full screen view"
                 onClick={() => dialog.current?.close()}
-                className="grid size-11 cursor-pointer place-items-center rounded-[2px] bg-white text-black"
+                className="grid size-11 cursor-pointer place-items-center rounded-full bg-white text-black"
               >
                 <X aria-hidden strokeWidth={1.75} className="size-5" />
               </button>

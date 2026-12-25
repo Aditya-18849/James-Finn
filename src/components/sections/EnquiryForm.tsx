@@ -24,7 +24,7 @@ import { track } from "@/lib/track";
 type Status = "idle" | "sending" | "sent" | "failed" | "whatsapp";
 
 const control =
-  "w-full min-h-13 rounded-[2px] bg-black px-4 py-3 text-base text-white shadow-[inset_0_0_0_1px_rgb(167_167_167/0.55)] outline-none transition-shadow duration-200 focus:shadow-[inset_0_0_0_2px_#fff] aria-[invalid=true]:shadow-[inset_0_0_0_2px_#eaeaea]";
+  "w-full min-h-13 rounded-xl bg-white px-4 py-3 text-base text-ink shadow-[inset_0_0_0_1px_#7d8a8b] outline-none transition-shadow duration-200 focus:shadow-[inset_0_0_0_2px_var(--color-teal)] aria-[invalid=true]:shadow-[inset_0_0_0_2px_#a3271c]";
 
 const fieldOrder: (keyof Enquiry)[] = [
   "name",
@@ -51,7 +51,7 @@ function Field({
 }) {
   return (
     <div className={className}>
-      <label htmlFor={id} className="mb-2 block text-offwhite">
+      <label htmlFor={id} className="mb-2 block text-body">
         {label}
       </label>
       {children}
@@ -63,8 +63,8 @@ function Field({
 function ErrorText({ id, children }: { id: string; children?: string }) {
   if (!children) return null;
   return (
-    <p id={id} className="mt-2 text-sm font-semibold text-white">
-      <span aria-hidden className="mr-2 inline-block size-2 rotate-45 bg-white" />
+    <p id={id} className="mt-2 text-sm font-semibold text-ink">
+      <span aria-hidden className="mr-2 inline-block size-2 rotate-45 bg-ink" />
       {children}
     </p>
   );
@@ -161,7 +161,7 @@ export function EnquiryForm() {
         <ChevronDown
           aria-hidden
           strokeWidth={1.75}
-          className="pointer-events-none absolute top-1/2 right-4 size-5 -translate-y-1/2 text-silver"
+          className="pointer-events-none absolute top-1/2 right-4 size-5 -translate-y-1/2 text-muted"
         />
       </span>
     </Field>
@@ -175,7 +175,7 @@ export function EnquiryForm() {
       aria-label="Coaching enquiry"
       className="panel p-6 md:p-12"
     >
-      <h3 className="display display-md text-white">Tell James about you</h3>
+      <h3 className="display display-md text-ink">Tell James about you</h3>
       <div className="mt-8 grid gap-x-6 gap-y-6 sm:grid-cols-2">
         <Field
           id={`${uid}-name`}
@@ -225,7 +225,7 @@ export function EnquiryForm() {
           id={`${uid}-message`}
           label={
             <>
-              Anything else? <span className="text-silver">(optional)</span>
+              Anything else? <span className="text-muted">(optional)</span>
             </>
           }
           className="sm:col-span-2"
@@ -243,20 +243,20 @@ export function EnquiryForm() {
       </div>
 
       <div className="mt-6">
-        <label className="flex cursor-pointer gap-4 leading-relaxed text-silver">
+        <label className="flex cursor-pointer gap-4 leading-relaxed text-muted">
           <input
             {...props("consent")}
             type="checkbox"
             checked={enquiry.consent}
             onChange={(e) => set("consent", e.target.checked)}
-            className="mt-0.5 size-6 shrink-0 cursor-pointer accent-white"
+            className="mt-0.5 size-6 shrink-0 cursor-pointer accent-teal"
           />
           <span>
             I agree that James can contact me about this enquiry using the
             details above. The{" "}
             <Link
               href="/privacy"
-              className="text-offwhite underline decoration-silver/50 underline-offset-4 hover:decoration-white"
+              className="text-body underline decoration-muted/50 underline-offset-4 hover:decoration-ink"
             >
               privacy policy
             </Link>{" "}
@@ -274,7 +274,7 @@ export function EnquiryForm() {
         >
           {status === "sending" ? "Sending enquiry" : consultation.cta}
         </CtaButton>
-        <p className="mt-4 max-w-[56ch] text-sm leading-relaxed text-silver">
+        <p className="mt-4 max-w-[56ch] text-sm leading-relaxed text-muted">
           {usesEndpoint
             ? "This sends an enquiry. James replies to agree a time, and nothing is booked until then."
             : "This opens WhatsApp with your enquiry written out. You press send there. Nothing is booked until James replies and agrees a time."}
@@ -283,8 +283,8 @@ export function EnquiryForm() {
 
       <div role="status" className="empty:hidden">
         {status === "whatsapp" ? (
-          <div className="mt-7 bg-white p-6 text-black">
-            <p className="font-display text-2xl leading-none uppercase">
+          <div className="mt-7 rounded-2xl bg-teal-deep p-6 text-white [--focus:#fff]">
+            <p className="font-display font-semibold tracking-tight text-xl leading-none">
               One step left
             </p>
             <p className="mt-2.5 leading-relaxed">
@@ -312,8 +312,8 @@ export function EnquiryForm() {
           </div>
         ) : null}
         {status === "sent" ? (
-          <div className="mt-7 bg-white p-6 text-black">
-            <p className="font-display text-2xl leading-none uppercase">
+          <div className="mt-7 rounded-2xl bg-teal-deep p-6 text-white [--focus:#fff]">
+            <p className="font-display font-semibold tracking-tight text-xl leading-none">
               Enquiry sent
             </p>
             <p className="mt-2.5 leading-relaxed">
@@ -322,8 +322,8 @@ export function EnquiryForm() {
           </div>
         ) : null}
         {status === "failed" ? (
-          <div className="mt-7 bg-white p-6 text-black">
-            <p className="font-display text-2xl leading-none uppercase">
+          <div className="mt-7 rounded-2xl bg-teal-deep p-6 text-white [--focus:#fff]">
+            <p className="font-display font-semibold tracking-tight text-xl leading-none">
               That did not send
             </p>
             <p className="mt-2.5 leading-relaxed">

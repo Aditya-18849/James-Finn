@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Footer } from "@/components/layout/Footer";
 import { LoadBar } from "@/components/layout/LoadBar";
 import { SceneRoot } from "@/components/scene/SceneRoot";
@@ -10,8 +9,7 @@ import { Creed } from "@/components/sections/Creed";
 import { Hero } from "@/components/sections/Hero";
 import { Quiz } from "@/components/sections/Quiz";
 import { Transformations } from "@/components/sections/Transformations";
-import { WordBand } from "@/components/sections/WordBand";
-import { contact, gym, photos, site } from "@/config/site";
+import { contact, gym, site } from "@/config/site";
 
 /** Only facts confirmed by the brief or the PureGym profile. */
 const structuredData = {
@@ -56,18 +54,6 @@ export default function HomePage() {
           __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
-      {photos.hero ? (
-        <div className="absolute inset-y-0 right-0 z-0 h-svh w-full mask-[linear-gradient(to_right,transparent,black_45%)] md:w-3/5">
-          <Image
-            src={photos.hero.src}
-            alt={photos.hero.alt}
-            fill
-            preload
-            sizes="(min-width: 768px) 60vw, 100vw"
-            className="object-cover object-top grayscale"
-          />
-        </div>
-      ) : null}
       <SceneRoot />
       <LoadBar />
       {/* The clip stops anything sliding in from the side widening the page on phones. */}
@@ -78,7 +64,6 @@ export default function HomePage() {
         <Bmi />
         <Quiz />
         <Consultation />
-        <WordBand />
         <Coaching />
         <About />
       </main>

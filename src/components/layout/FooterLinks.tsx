@@ -24,7 +24,7 @@ export function SectionAnchor({
         e.preventDefault();
         scrollToSection(id);
       }}
-      className="inline-flex min-h-11 min-w-11 items-center text-silver transition-colors hover:text-white"
+      className="inline-flex min-h-11 min-w-11 items-center text-muted transition-colors hover:text-ink"
     >
       {children}
     </a>
@@ -38,7 +38,7 @@ export function FooterWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => track("whatsapp_enquiry", { source: "footer" })}
-      className="inline-flex min-h-11 items-center gap-2.5 text-silver transition-colors hover:text-white"
+      className="inline-flex min-h-11 items-center gap-2.5 text-muted transition-colors hover:text-ink"
     >
       <MessageCircle aria-hidden strokeWidth={1.75} className="size-4.5" />
       <span>

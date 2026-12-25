@@ -1,7 +1,6 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import {
   Component,
   useCallback,
@@ -40,7 +39,7 @@ function detectMode(): Mode {
   return touch || modest || window.innerWidth < 768 ? "low" : "high";
 }
 
-/** If WebGL fails to start, the page carries on with the still render. */
+/** If WebGL fails to start, the page carries on without it. */
 class SceneBoundary extends Component<{
   onError: () => void;
   children: ReactNode;
@@ -76,11 +75,11 @@ function useSceneFont(enabled: boolean) {
     let live = true;
     const name =
       getComputedStyle(document.documentElement)
-        .getPropertyValue("--font-bebas")
+        .getPropertyValue("--font-grotesk")
         .trim() || "sans-serif";
     (async () => {
       await pageLoaded();
-      await document.fonts.load(`64px ${name}`).catch(() => undefined);
+      await document.fonts.load(`700 64px ${name}`).catch(() => undefined);
       if (live) setFamily(name);
     })();
     return () => {
@@ -107,7 +106,7 @@ const getServerMode = () => null;
 
 /**
  * One fixed canvas behind the whole page. Visitors without WebGL, with
- * reduced motion on, or on data saver get a still render in the hero instead.
+ * reduced motion on, or on data saver get the page without it.
  */
 export function SceneRoot() {
   const mode = useSyncExternalStore<Mode | null>(
@@ -122,35 +121,8 @@ export function SceneRoot() {
   const font = useSceneFont(mode === "low" || mode === "high");
 
   if (mode === null) return null;
-
-  if (mode === "off" || lost) {
-    return (
-      <div
-        aria-hidden
-        data-scene="still"
-        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-svh overflow-hidden"
-      >
-        <Image
-          src="/stills/hero-wide.webp"
-          alt=""
-          fill
-          loading="eager"
-          sizes="100vw"
-          className="hidden object-cover object-right md:block"
-        />
-        <Image
-          src="/stills/hero-tall.webp"
-          alt=""
-          fill
-          loading="eager"
-          sizes="100vw"
-          className="object-cover object-top md:hidden"
-        />
-        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-black to-transparent" />
-      </div>
-    );
-  }
-
+  // The page is complete without the equipment, so nothing stands in for it.
+  if (mode === "off" || lost) return <span hidden data-scene="still" />;
   if (!font) return null;
 
   return (

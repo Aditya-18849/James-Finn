@@ -2,7 +2,7 @@
 
 **Site:** James Finn coaching demo, production build
 **Date:** 25 December 2026
-**Result:** All 138 mobile checks pass after fixes. Five problems were found and fixed. Not yet tested on a real phone or in Safari.
+**Result:** All 147 mobile checks pass on the redesigned site (light theme, full-screen photo of James). The five problems below were found and fixed in the first version and still pass. Not yet tested on a real phone or in Safari.
 
 ![Phone: home, transformations, quiz and coaching](phone.jpg)
 ![Phone held sideways: home and transformations](landscape.jpg)
@@ -23,15 +23,15 @@ The full-screen photo view was also changed before testing, so it shows the whol
 
 | Area | Screens | Checks | Passed |
 |---|---|---|---|
-| Layout, text size, tap areas, form fields, images, zoom, errors | 320x568, 360x740, 375x667, 390x844, 430x932, 844x390, 768x1024 | 63 | 63 |
+| Layout, text size, tap areas, form fields, images, zoom, errors | 320x568, 360x640, 360x740, 375x667, 390x844, 430x932, 844x390, 768x1024 | 72 | 72 |
 | Gallery fit, page width during motion, swipe and tap | 7 sizes, phone to laptop | 13 | 13 |
 | Photo comparison by touch, full screen, rotating the phone | 390x844, 844x390 | 20 | 20 |
 | BMI calculator | 390x844 | 18 | 18 |
 | Quiz, including refresh part way through | 390x844 | 13 | 13 |
 | Enquiry form | 390x844 | 11 | 11 |
-| **Total** | | **138** | **138** |
+| **Total** | | **147** | **147** |
 
-The automated accessibility audit (axe, WCAG 2.2 AA) found no violations on the home page at phone size. The desktop suites were rerun after the fixes: 90 of 90 passed.
+The automated accessibility audit (axe, WCAG 2.2 AA) found no violations on the home page at phone size. Text over the hero photo was measured separately: the lowest contrast on eight screen sizes was 4.9 to 1 (4.5 is the minimum). All 100 desktop checks passed on the redesign.
 
 ## Speed on a simulated mid-range phone
 
@@ -39,14 +39,13 @@ The automated accessibility audit (axe, WCAG 2.2 AA) found no violations on the 
 
 | Measure | Result |
 |---|---|
-| Main content visible | 1.3 s |
-| 3D scene ready | 5.5 to 5.6 s (the page is usable before this) |
-| Layout shift | 0.02 (under 0.1 is good) |
-| Scrolling | 71 to 72 frames per second, with occasional slower frames |
-| First load | 593 KB |
-| All eight demo photos | About 130 KB in total, loaded as you scroll |
+| Main content visible | 1.0 to 1.2 s |
+| 3D scene ready | 3.3 to 3.5 s (the page is usable before this) |
+| Layout shift | 0.03 (under 0.1 is good) |
+| Scrolling | 143 frames per second on a 144 Hz screen |
+| First load | 620 KB |
 
-An earlier run while the computer was busy was about twice as slow, with scrolling at 21 frames per second. A slow or busy phone may feel closer to that.
+In the first version, a run on a busy computer was about twice as slow. A slow or busy phone may feel closer to that.
 
 ## Not tested
 

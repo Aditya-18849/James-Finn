@@ -26,12 +26,16 @@ function useMagnet<T extends HTMLElement>() {
 }
 
 const base =
-  "group/cta relative inline-flex min-h-14 cursor-pointer items-stretch overflow-hidden rounded-[2px] font-display text-lg leading-none sm:text-xl tracking-[0.035em] uppercase transition-[translate,background-color,color] duration-500 ease-lift select-none disabled:cursor-default disabled:opacity-60";
+  "group/cta relative inline-flex min-h-14 cursor-pointer items-stretch overflow-hidden rounded-full font-semibold text-[1.05rem] leading-tight transition-[translate,background-color,color] duration-500 ease-lift select-none disabled:cursor-default disabled:opacity-60";
 
 const looks = {
-  solid: "bg-white text-black hover:bg-offwhite",
+  solid: "bg-ink text-white hover:bg-teal",
   outline:
-    "bg-black/40 text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.45)] hover:bg-white hover:text-black",
+    "bg-card text-ink shadow-[inset_0_0_0_1.5px_var(--color-ink)] hover:bg-ink hover:text-white",
+  /** For use on photographs and on the teal panels */
+  light: "bg-white text-ink hover:bg-mist",
+  glass:
+    "bg-teal-deep/70 text-white shadow-[inset_0_0_0_1.5px_rgb(255_255_255/0.75)] hover:bg-white hover:text-ink",
 };
 
 type Look = keyof typeof looks;
@@ -46,7 +50,7 @@ function Inner({
   const Icon = external ? ArrowUpRight : ArrowRight;
   return (
     <>
-      <span className="flex items-center py-3 pt-[0.95rem] pl-6 text-left">
+      <span className="flex items-center py-3 pl-6 text-left">
         {children}
       </span>
       <span className="flex items-center overflow-hidden pr-5 pl-4">

@@ -39,16 +39,16 @@ export function Consultation() {
         {stages.map((s) => (
           <li key={s.n} className="reveal relative md:pr-10">
             <div className="relative flex items-center">
-              <span className="font-display text-7xl leading-none text-white md:text-8xl">
+              <span className="font-display font-semibold tracking-tight text-5xl leading-none text-teal tabular-nums md:text-6xl">
                 {s.n}
               </span>
               <span
                 aria-hidden
-                className="draw-x ml-5 hidden h-1 grow bg-steel md:-mr-5 md:block"
+                className="draw-x ml-5 hidden h-px grow bg-line md:-mr-5 md:block"
               />
             </div>
-            <h3 className="display mt-5 text-4xl text-white">{s.title}</h3>
-            <p className="mt-3 max-w-[34ch] leading-relaxed text-silver">
+            <h3 className="display mt-5 text-3xl text-ink">{s.title}</h3>
+            <p className="mt-3 max-w-[34ch] leading-relaxed text-muted">
               {s.text}
             </p>
           </li>

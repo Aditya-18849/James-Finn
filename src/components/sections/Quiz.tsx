@@ -25,20 +25,20 @@ function PlateProgress({ done, step }: { done: number; step: number }) {
       className="flex items-center gap-5"
     >
       <div className="relative flex h-12 w-44 items-center">
-        <span className="absolute inset-x-0 h-1.5 rounded-r-full bg-steel" />
-        <span className="absolute left-0 h-5 w-2 rounded-[1px] bg-silver" />
+        <span className="absolute inset-x-0 h-1.5 rounded-r-full bg-line" />
+        <span className="absolute left-0 h-5 w-2 rounded-[1px] bg-muted" />
         <span className="relative ml-3 flex items-center gap-1">
           {plateHeights.map((h, i) => (
             <span
               key={i}
-              className={`w-4 rounded-[2px] bg-offwhite transition-[translate,opacity] duration-700 ease-lift ${h} ${
+              className={`w-4 rounded-md bg-teal transition-[translate,opacity] duration-700 ease-lift ${h} ${
                 i < done ? "" : "translate-x-24 opacity-0"
               }`}
             />
           ))}
         </span>
       </div>
-      <span aria-hidden className="text-silver tabular-nums">
+      <span aria-hidden className="text-muted tabular-nums">
         {step + 1} of {quizSteps.length}
       </span>
     </div>
@@ -125,11 +125,11 @@ export function Quiz() {
               <h3
                 ref={focusOnArrival}
                 tabIndex={-1}
-                className="display display-md text-white outline-none"
+                className="display display-md text-ink outline-none"
               >
                 Your training direction
               </h3>
-              <p className="mt-4 max-w-[52ch] text-lg leading-relaxed text-pretty text-offwhite">
+              <p className="mt-4 max-w-[52ch] text-lg leading-relaxed text-pretty text-body">
                 {result.message}
               </p>
               <dl className="mt-9 grid gap-x-10 gap-y-8 sm:grid-cols-2">
@@ -140,13 +140,13 @@ export function Quiz() {
                   ["Focus on first", result.focus, result.focusReason],
                 ].map(([term, value, reason]) => (
                   <div key={term}>
-                    <dt className="text-sm text-silver">{term}</dt>
+                    <dt className="text-sm text-muted">{term}</dt>
                     <dd>
-                      <span className="mt-1.5 block font-display text-[1.75rem] leading-none text-white uppercase">
+                      <span className="mt-1.5 block font-display font-semibold tracking-tight text-[1.35rem] leading-none text-ink">
                         {value}
                       </span>
                       {reason ? (
-                        <span className="mt-2 block leading-relaxed text-silver">
+                        <span className="mt-2 block leading-relaxed text-muted">
                           {reason}
                         </span>
                       ) : null}
@@ -169,12 +169,12 @@ export function Quiz() {
                     moved.current = true;
                     quizStore.reset();
                   }}
-                  className="min-h-11 cursor-pointer text-silver underline decoration-steel underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+                  className="min-h-11 cursor-pointer text-muted underline decoration-line underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
                 >
                   Start again
                 </button>
               </div>
-              <p className="mt-7 text-sm leading-relaxed text-silver">
+              <p className="mt-7 text-sm leading-relaxed text-muted">
                 A starting point for a conversation with James. It is not a
                 medical or professional assessment.
               </p>
@@ -192,7 +192,7 @@ export function Quiz() {
                 ref={focusOnArrival}
                 id="quiz-question"
                 tabIndex={-1}
-                className="display display-md mt-8 text-white outline-none"
+                className="display display-md mt-8 text-ink outline-none"
               >
                 {current.question}
               </h3>
@@ -205,14 +205,14 @@ export function Quiz() {
                         type="button"
                         aria-pressed={on}
                         onClick={() => choose(option)}
-                        className="group/opt relative flex min-h-16 w-full cursor-pointer items-center justify-between gap-4 overflow-hidden rounded-[2px] bg-graphite px-5 text-left text-lg text-offwhite shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12)] transition-colors duration-300 aria-pressed:text-black md:min-h-[4.5rem] md:px-7 md:text-xl"
+                        className="group/opt relative flex min-h-16 w-full cursor-pointer items-center justify-between gap-4 overflow-hidden rounded-2xl bg-card px-5 text-left text-lg text-body shadow-[inset_0_0_0_1px_rgb(16_20_21/0.14)] transition-colors duration-300 aria-pressed:text-white md:min-h-[4.5rem] md:px-7 md:text-xl"
                       >
                         <span
                           aria-hidden
                           className={`absolute inset-0 origin-left transition-[scale,background-color] duration-500 ease-lift ${
                             on
-                              ? "scale-x-100 bg-white"
-                              : "scale-x-0 bg-steel group-hover/opt:scale-x-100"
+                              ? "scale-x-100 bg-teal"
+                              : "scale-x-0 bg-mist group-hover/opt:scale-x-100"
                           }`}
                         />
                         <span className="relative transition-[translate] duration-500 ease-lift group-hover/opt:translate-x-2">
@@ -233,7 +233,7 @@ export function Quiz() {
                   type="button"
                   disabled={step === 0}
                   onClick={() => goTo(step - 1)}
-                  className="inline-flex min-h-14 cursor-pointer items-center gap-3 font-display text-xl tracking-[0.035em] text-silver uppercase transition-colors hover:text-white disabled:invisible"
+                  className="inline-flex min-h-14 cursor-pointer items-center gap-3 font-semibold text-lg text-muted transition-colors hover:text-ink disabled:invisible"
                 >
                   <ArrowLeft aria-hidden strokeWidth={1.75} className="size-5" />
                   Previous

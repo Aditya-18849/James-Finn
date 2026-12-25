@@ -52,14 +52,14 @@ function drawLettering(
   ctx.fillStyle = fill;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.font = `${size * 0.128}px ${font}`;
+  ctx.font = `700 ${size * 0.102}px ${font}`;
   arcText(ctx, "JAMES FINN", r * 0.7, 0, size * 0.014);
-  ctx.font = `${size * 0.1}px ${font}`;
+  ctx.font = `700 ${size * 0.080}px ${font}`;
   arcText(ctx, "HULL", r * 0.7, 0, size * 0.03, true);
-  ctx.font = `${size * 0.115}px ${font}`;
+  ctx.font = `700 ${size * 0.092}px ${font}`;
   ctx.fillText("20", -r * 0.64, -size * 0.022);
   ctx.fillText("20", r * 0.64, -size * 0.022);
-  ctx.font = `${size * 0.05}px ${font}`;
+  ctx.font = `700 ${size * 0.040}px ${font}`;
   ctx.fillText("KG", -r * 0.64, size * 0.052);
   ctx.fillText("KG", r * 0.64, size * 0.052);
   ctx.restore();
@@ -70,9 +70,9 @@ export function makePlateFace(size: number, font: string) {
   const rand = seeded(7);
 
   const colour = canvas(size);
-  colour.ctx.fillStyle = "#373737";
+  colour.ctx.fillStyle = "#e3e8e7";
   colour.ctx.fillRect(0, 0, size, size);
-  drawLettering(colour.ctx, size, font, "#ffffff");
+  drawLettering(colour.ctx, size, font, "#00606d");
 
   const height = canvas(size);
   height.ctx.fillStyle = "#4a4a4a";
@@ -95,9 +95,9 @@ export function makePlateFace(size: number, font: string) {
   drawLettering(height.ctx, size, font, "#d8d8d8");
 
   const rough = canvas(size);
-  rough.ctx.fillStyle = "#8a8a8a";
+  rough.ctx.fillStyle = "#9a9a9a";
   rough.ctx.fillRect(0, 0, size, size);
-  drawLettering(rough.ctx, size, font, "#4a4a4a");
+  drawLettering(rough.ctx, size, font, "#707070");
 
   const map = new THREE.CanvasTexture(colour.el);
   map.colorSpace = THREE.SRGBColorSpace;
@@ -127,25 +127,4 @@ export function makeKnurl() {
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.anisotropy = 8;
   return t;
-}
-
-/** Soft round falloff, used for the light pool behind the equipment. */
-export function makeGlow() {
-  const size = 256;
-  const { el, ctx } = canvas(size);
-  const g = ctx.createRadialGradient(
-    size / 2,
-    size / 2,
-    0,
-    size / 2,
-    size / 2,
-    size / 2,
-  );
-  g.addColorStop(0, "rgba(255,255,255,1)");
-  g.addColorStop(0.35, "rgba(255,255,255,0.42)");
-  g.addColorStop(0.7, "rgba(255,255,255,0.09)");
-  g.addColorStop(1, "rgba(255,255,255,0)");
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, size, size);
-  return new THREE.CanvasTexture(el);
 }

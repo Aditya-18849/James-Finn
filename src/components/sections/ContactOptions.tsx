@@ -26,14 +26,14 @@ function Option({
       target="_blank"
       rel="noopener noreferrer"
       onClick={onClick}
-      className="group flex items-center gap-5 bg-graphite p-5 transition-colors duration-300 hover:bg-white hover:text-black md:p-6"
+      className="group flex items-center gap-5 rounded-2xl bg-card p-5 transition-colors duration-300 hover:bg-teal hover:text-white md:p-6"
     >
       <span className="shrink-0">{icon}</span>
       <span className="grow">
-        <span className="block font-display text-2xl leading-none text-white uppercase group-hover:text-black">
+        <span className="block font-display font-semibold tracking-tight text-xl leading-none text-ink group-hover:text-white">
           {title}
         </span>
-        <span className="mt-1.5 block text-silver group-hover:text-black">
+        <span className="mt-1.5 block text-muted group-hover:text-white">
           {detail}
         </span>
       </span>
@@ -49,7 +49,7 @@ function Option({
 export function ContactOptions() {
   return (
     <div>
-      <h3 className="display display-md text-white">Rather just message?</h3>
+      <h3 className="display display-md text-ink">Rather just message?</h3>
       <div className="mt-6 grid gap-2.5">
         <Option
           href={whatsappUrl("Hi James, I'd like to ask about coaching.")}
@@ -76,12 +76,12 @@ export function ContactOptions() {
         />
       </div>
 
-      <h3 className="mt-12 text-lg font-semibold text-white">
+      <h3 className="mt-12 text-lg font-semibold text-ink">
         Introductory session or consultation?
       </h3>
-      <dl className="mt-4 grid gap-5 leading-relaxed text-silver">
+      <dl className="mt-4 grid gap-5 leading-relaxed text-muted">
         <div>
-          <dt className="text-offwhite">Introductory session</dt>
+          <dt className="text-body">Introductory session</dt>
           <dd className="mt-1">
             A first training session with James in person at {gym.name}.{" "}
             {consultation.introSessionConfirmed ? (
@@ -93,7 +93,7 @@ export function ContactOptions() {
                   href={gym.profileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-offwhite underline decoration-silver/50 underline-offset-4 hover:decoration-white"
+                  className="text-body underline decoration-muted/50 underline-offset-4 hover:decoration-ink"
                 >
                   PureGym profile
                 </a>{" "}
@@ -103,14 +103,14 @@ export function ContactOptions() {
           </dd>
         </div>
         <div>
-          <dt className="text-offwhite">Online coaching consultation</dt>
+          <dt className="text-body">Online coaching consultation</dt>
           <dd className="mt-1">
             A conversation about your goals and whether online coaching suits
             you. It is not a training session.
           </dd>
         </div>
       </dl>
-      <p className="mt-5 leading-relaxed text-silver">
+      <p className="mt-5 leading-relaxed text-muted">
         Nothing is booked until James confirms a time with you.
       </p>
     </div>

@@ -1,17 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Bebas_Neue, Manrope } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { EnquiryProvider } from "@/components/providers/EnquiryProvider";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { site } from "@/config/site";
 import "./globals.css";
 
-const bebas = Bebas_Neue({
-  weight: "400",
+const grotesk = Schibsted_Grotesk({
   subsets: ["latin"],
-  variable: "--font-bebas",
+  variable: "--font-grotesk",
 });
-const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope" });
 
 const title = "James Finn | Personal Trainer in Hull & Online Fitness Coach";
 const description =
@@ -43,8 +41,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050505",
-  colorScheme: "dark",
+  themeColor: "#e6eae9",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
@@ -55,12 +53,12 @@ export default function RootLayout({
   return (
     <html
       lang="en-GB"
-      className={`${bebas.variable} ${manrope.variable} antialiased`}
+      className={`${grotesk.variable} antialiased`}
     >
       <body className="font-sans">
         <a
           href="#main"
-          className="fixed top-3 left-3 z-60 -translate-y-24 rounded-[2px] bg-white px-5 py-3 font-semibold text-black focus:translate-y-0"
+          className="fixed top-3 left-3 z-60 -translate-y-24 rounded-full bg-ink px-5 py-3 font-semibold text-paper focus:translate-y-0"
         >
           Skip to content
         </a>
@@ -69,7 +67,6 @@ export default function RootLayout({
           <Header />
           {children}
         </EnquiryProvider>
-        <div aria-hidden className="grain" />
       </body>
     </html>
   );

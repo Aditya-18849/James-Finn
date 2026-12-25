@@ -3,6 +3,9 @@
 /* A phone held sideways: wide but very short. */
 @custom-variant short (@media (max-height: 31.25rem) and (orientation: landscape));
 
+/* A small phone held upright. */
+@custom-variant low (@media (max-height: 44rem) and (orientation: portrait));
+
 /*
  * The sideways gallery. It only pins where a whole panel fits on screen.
  * Short screens and reduced motion get "flat": the same cards in two columns.
@@ -10,29 +13,37 @@
 @custom-variant pin (@media (min-width: 48rem) and (min-height: 37rem) and (prefers-reduced-motion: no-preference));
 @custom-variant flat (@media (min-width: 48rem) and ((max-height: 36.99rem) or (prefers-reduced-motion: reduce)));
 
+/*
+ * Light, photo-led theme. The accent is the teal of the wall James is
+ * photographed against.
+ */
 @theme {
-  --color-black: #050505;
-  --color-graphite: #111111;
-  --color-charcoal: #1b1b1b;
-  --color-steel: #333333;
-  --color-silver: #a7a7a7;
-  --color-offwhite: #eaeaea;
+  --color-paper: #e6eae9;
+  --color-card: #f7f9f8;
+  --color-mist: #d8dfdd;
+  --color-line: #bcc6c4;
+  --color-muted: #4b5557;
+  --color-body: #232a2c;
+  --color-ink: #101617;
+  --color-teal: #00606d;
+  --color-teal-deep: #053c45;
+  --color-black: #0a0f10;
   --color-white: #ffffff;
 
-  --font-display: var(--font-bebas), "Oswald", "Arial Narrow", sans-serif;
-  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-display: var(--font-grotesk), system-ui, sans-serif;
+  --font-sans: var(--font-grotesk), system-ui, sans-serif;
 
   --ease-lift: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   --gutter: clamp(1.25rem, 4.4vw, 5rem);
   --header: 4.75rem;
 }
 
 html {
-  background: var(--color-black);
+  background: var(--color-paper);
   scroll-padding-top: var(--header);
 }
 html.lenis {
@@ -43,18 +54,18 @@ html.lenis {
 }
 
 body {
-  background: var(--color-black);
-  color: var(--color-offwhite);
+  background: var(--color-paper);
+  color: var(--color-body);
   overflow-x: clip;
 }
 
 ::selection {
-  background: var(--color-offwhite);
-  color: var(--color-black);
+  background: var(--color-teal);
+  color: var(--color-white);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-white);
+  outline: 2px solid var(--focus, var(--color-ink));
   outline-offset: 4px;
 }
 
@@ -68,56 +79,28 @@ body {
 
 @utility display {
   font-family: var(--font-display);
-  text-transform: uppercase;
-  line-height: 0.86;
-  letter-spacing: -0.005em;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
 @utility display-xl {
-  font-size: clamp(3.6rem, 10.5vw, 11.5rem);
+  font-size: clamp(2.7rem, 6.3vw, 6.75rem);
 }
 
 @utility display-lg {
-  font-size: clamp(3.1rem, 7.4vw, 7.75rem);
+  font-size: clamp(2.3rem, 4.7vw, 4.75rem);
 }
 
 @utility display-md {
-  font-size: clamp(2.3rem, 4.2vw, 4.25rem);
-}
-
-/* Brushed metal lettering. --shine moves the highlight with the pointer. */
-@utility metal-text {
-  background-image: linear-gradient(
-    100deg,
-    #ffffff 0%,
-    #eaeaea 22%,
-    #c4c4c4 calc(var(--shine, 46%) - 8%),
-    #ffffff var(--shine, 46%),
-    #c4c4c4 calc(var(--shine, 46%) + 10%),
-    #eaeaea 84%,
-    #ffffff 100%
-  );
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+  font-size: clamp(1.75rem, 2.7vw, 2.6rem);
+  line-height: 1.06;
 }
 
 @utility panel {
-  background: var(--color-graphite);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.07),
-    0 40px 80px -40px rgb(0 0 0 / 0.9);
-}
-
-/* Fine grain keeps large dark areas from banding. */
-.grain {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  pointer-events: none;
-  opacity: 0.055;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.1 -.1'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  background: var(--color-card);
+  border-radius: 1.5rem;
 }
 
 /*
@@ -135,24 +118,12 @@ body {
     transform: translateY(1.75rem);
   }
 }
-@keyframes cue {
-  0% {
-    transform: translateY(-100%);
-  }
-  55%,
-  100% {
-    transform: translateY(100%);
-  }
-}
 .rise {
   animation: rise 1.2s var(--ease-lift) backwards;
   transform-origin: 0 100%;
 }
 .settle {
   animation: settle 1s var(--ease-lift) backwards;
-}
-.cue {
-  animation: cue 2.4s var(--ease-lift) infinite;
 }
 
 /* Scroll-linked motion. Browsers without support show the finished state. */
@@ -167,22 +138,6 @@ body {
     @keyframes tip-up {
       from {
         transform: perspective(1200px) rotateX(24deg) translateY(4rem);
-      }
-    }
-    @keyframes slide-left {
-      from {
-        transform: translateX(var(--from, 8%));
-      }
-      to {
-        transform: translateX(var(--to, -45%));
-      }
-    }
-    @keyframes drift-y {
-      from {
-        transform: translateY(-7%) scale(1.16);
-      }
-      to {
-        transform: translateY(7%) scale(1.16);
       }
     }
     @keyframes draw-x {
@@ -201,13 +156,16 @@ body {
       animation-timeline: view();
       animation-range: entry 0% entry 100%;
     }
-    .slide-left {
-      animation: slide-left linear both;
-      animation-timeline: view();
+    @keyframes hero-push {
+      to {
+        transform: scale(1.09) translateY(3%);
+      }
     }
-    .drift-y {
-      animation: drift-y linear both;
+    .hero-push {
+      transform-origin: 62% 30%;
+      animation: hero-push linear both;
       animation-timeline: view();
+      animation-range: exit 0% exit 100%;
     }
     .draw-x {
       transform-origin: 0 50%;

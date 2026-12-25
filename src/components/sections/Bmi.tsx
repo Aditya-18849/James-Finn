@@ -44,10 +44,10 @@ const toPercent = (bmi: number) =>
   Math.min(100, Math.max(0, ((bmi - SCALE.min) / (SCALE.max - SCALE.min)) * 100));
 
 const segments = [
-  { id: "under", from: 15, to: 18.5, tone: "bg-steel", label: "Under 18.5" },
-  { id: "healthy", from: 18.5, to: 25, tone: "bg-offwhite", label: "18.5 to 24.9" },
-  { id: "over", from: 25, to: 30, tone: "bg-silver", label: "25 to 29.9" },
-  { id: "obesity", from: 30, to: 40, tone: "bg-[#6f6f6f]", label: "30 or above" },
+  { id: "under", from: 15, to: 18.5, tone: "bg-[#7fb3bb]", label: "Under 18.5" },
+  { id: "healthy", from: 18.5, to: 25, tone: "bg-white", label: "18.5 to 24.9" },
+  { id: "over", from: 25, to: 30, tone: "bg-[#7fb3bb]", label: "25 to 29.9" },
+  { id: "obesity", from: 30, to: 40, tone: "bg-[#4a8a94]", label: "30 or above" },
 ];
 
 function Field({
@@ -71,7 +71,7 @@ function Field({
       <label htmlFor={id} className="sr-only">
         {label}
       </label>
-      <div className="flex items-baseline gap-2 border-b-2 border-silver/50 transition-colors duration-300 focus-within:border-white has-[[aria-invalid=true]]:border-white">
+      <div className="flex items-baseline gap-2 border-b-2 border-muted/50 transition-colors duration-300 focus-within:border-ink has-[[aria-invalid=true]]:border-ink">
         <input
           id={id}
           inputMode="decimal"
@@ -82,9 +82,9 @@ function Field({
           aria-invalid={invalid}
           aria-describedby={describedBy}
           onChange={(e) => onChange(e.target.value)}
-          className="w-full min-w-0 bg-transparent pt-2 font-display text-6xl leading-none text-white outline-none placeholder:text-[#767676] md:text-7xl"
+          className="w-full min-w-0 bg-transparent pt-2 font-display font-semibold tracking-tight text-5xl leading-none text-ink outline-none placeholder:text-[#5f686a] md:text-6xl"
         />
-        <span aria-hidden className="pb-1 text-lg text-silver">
+        <span aria-hidden className="pb-1 text-lg text-muted">
           {unit}
         </span>
       </div>
@@ -173,7 +173,7 @@ export function Bmi() {
           <div
             role="group"
             aria-label="Measurement units"
-            className="grid grid-cols-2 bg-black p-1"
+            className="grid grid-cols-2 rounded-full bg-mist p-1"
           >
             {(["metric", "imperial"] as const).map((u) => (
               <button
@@ -181,7 +181,7 @@ export function Bmi() {
                 type="button"
                 aria-pressed={units === u}
                 onClick={() => switchTo(u)}
-                className="min-h-11 cursor-pointer rounded-[2px] text-silver capitalize transition-colors duration-300 hover:text-white aria-pressed:bg-white aria-pressed:font-semibold aria-pressed:text-black"
+                className="min-h-11 cursor-pointer rounded-full text-muted capitalize transition-colors duration-300 hover:text-ink aria-pressed:bg-ink aria-pressed:font-semibold aria-pressed:text-paper"
               >
                 {u}
               </button>
@@ -189,7 +189,7 @@ export function Bmi() {
           </div>
 
           <fieldset className="mt-10">
-            <legend className="text-lg text-white">Height</legend>
+            <legend className="text-lg text-ink">Height</legend>
             <div className="mt-2 flex gap-6">
               {units === "metric" ? (
                 <Field label="Height in centimetres" unit="cm" value={fields.cm} onChange={setField("cm")} invalid={heightTouched && !heightOk} describedBy={ids.height} />
@@ -200,13 +200,13 @@ export function Bmi() {
                 </>
               )}
             </div>
-            <p id={ids.height} className={`mt-3 text-sm ${heightTouched && !heightOk ? "font-semibold text-white" : "text-silver"}`}>
+            <p id={ids.height} className={`mt-3 text-sm ${heightTouched && !heightOk ? "font-semibold text-ink" : "text-muted"}`}>
               {heightHint}
             </p>
           </fieldset>
 
           <fieldset className="mt-9">
-            <legend className="text-lg text-white">Weight</legend>
+            <legend className="text-lg text-ink">Weight</legend>
             <div className="mt-2 flex gap-6">
               {units === "metric" ? (
                 <Field label="Weight in kilograms" unit="kg" value={fields.kg} onChange={setField("kg")} invalid={weightTouched && !weightOk} describedBy={ids.weight} />
@@ -217,24 +217,24 @@ export function Bmi() {
                 </>
               )}
             </div>
-            <p id={ids.weight} className={`mt-3 text-sm ${weightTouched && !weightOk ? "font-semibold text-white" : "text-silver"}`}>
+            <p id={ids.weight} className={`mt-3 text-sm ${weightTouched && !weightOk ? "font-semibold text-ink" : "text-muted"}`}>
               {weightHint}
             </p>
           </fieldset>
-          <p className="mt-9 text-sm leading-relaxed text-silver">
+          <p className="mt-9 text-sm leading-relaxed text-muted">
             For adults aged 18 and over. Your figures stay in this browser and
             are not saved or sent.
           </p>
         </div>
 
-        <div className="flex flex-col bg-charcoal p-6 md:p-12">
+        <div className="flex flex-col rounded-b-3xl bg-teal-deep p-6 text-white md:p-12 lg:rounded-l-none lg:rounded-r-3xl">
           <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
             <div>
               <p className="text-lg text-white">Your BMI</p>
               <p
                 aria-hidden
                 data-testid="bmi-value"
-                className={`font-display text-[clamp(7.5rem,19vw,17rem)] leading-[0.8] tabular-nums ${bmi === null ? "text-[#767676]" : "metal-text"}`}
+                className={`font-display font-semibold tracking-tight text-[clamp(5.5rem,12.5vw,11.5rem)] leading-[0.86] ${bmi === null ? "text-[#7fb3bb]" : "text-white"}`}
               >
                 {bmi === null ? "00.0" : <motion.span>{shownText}</motion.span>}
               </p>
@@ -262,7 +262,7 @@ export function Bmi() {
                 className="absolute top-0 -ml-2 h-0 w-0 border-x-8 border-t-[12px] border-x-transparent border-t-white"
               />
             ) : null}
-            <div className="mt-3 flex gap-[3px] text-xs text-silver md:text-sm">
+            <div className="mt-3 flex gap-[3px] text-xs text-[#c3dadd] md:text-sm">
               {segments.map((s) => (
                 <span key={s.id} style={{ flexGrow: s.to - s.from }} className="basis-0 leading-tight">
                   {s.label}
@@ -277,16 +277,16 @@ export function Bmi() {
                 <p className="sr-only">
                   Your BMI is {bmi.toFixed(1)}. Category: {category.label}.
                 </p>
-                <p className="max-w-[58ch] leading-relaxed text-offwhite">
+                <p className="max-w-[58ch] leading-relaxed text-white">
                   {category.explanation}
                 </p>
-                <p className="mt-3 max-w-[58ch] leading-relaxed text-silver">
+                <p className="mt-3 max-w-[58ch] leading-relaxed text-[#c3dadd]">
                   <strong className="font-semibold text-white">Next step: </strong>
                   {category.nextStep}
                 </p>
               </>
             ) : (
-              <p className="max-w-[50ch] leading-relaxed text-offwhite">
+              <p className="max-w-[50ch] leading-relaxed text-white">
                 Enter your height and weight to see your BMI, where it sits on
                 the adult scale and what to look at next.
               </p>
@@ -294,14 +294,15 @@ export function Bmi() {
           </div>
 
           <div className="mt-6">
-            <CtaLink to="contact" event="consultation_cta_click" source="bmi">
+            <CtaLink
+              look="light" to="contact" event="consultation_cta_click" source="bmi">
               Discuss your fitness goals
             </CtaLink>
           </div>
         </div>
       </div>
 
-      <p className="mt-6 max-w-[86ch] text-sm leading-relaxed text-silver">
+      <p className="mt-6 max-w-[86ch] text-sm leading-relaxed text-muted">
         BMI is a general screening measure, not a diagnosis or a complete
         assessment of health or body composition. It does not distinguish muscle
         from fat. The NHS uses lower thresholds for people from some ethnic

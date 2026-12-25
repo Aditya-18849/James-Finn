@@ -19,8 +19,8 @@ export type ActorPoses = { wide: PoseTrack; tall: PoseTrack };
 export const platePoses: ActorPoses = {
   wide: {
     home: { p: [0.47, 0.2, 0], r: [0.12, -0.62, 0], s: 2.05 },
-    creed: { p: [0.78, 0, -1], r: [0.1, -1.15, 0], s: 3 },
-    transformations: { p: [1.25, 1.5, -3], r: [0.3, -1.5, 0], s: 2.4 },
+    creed: { p: [1.02, 0.05, -1], r: [0.1, -1.05, 0], s: 2.7 },
+    transformations: { p: [1.4, 2.6, -3], r: [0.3, -1.5, 0], s: 2.4 },
     bmi: { p: [-1.02, 0.02, -1.5], r: [0.1, 0.75, 0], s: 2.3, lift: 0.9 },
     quiz: { p: [-1.6, -1.4, -3], r: [0.2, 1.2, 0], s: 2 },
   },
@@ -51,7 +51,7 @@ export const collarPoses: ActorPoses = {
     home: { p: [0.06, 0.56, 1.2], r: [0.3, 0.9, 0.4], s: 0.95 },
     creed: { p: [0.62, 0.72, 2], r: [1.2, 1.9, 0.9], s: 1.1 },
     transformations: { p: [0.3, 1.7, 1], r: [2, 2.4, 1.2], s: 1 },
-    bmi: { p: [0.96, 0.84, 0], r: [0.4, 0.7, 0.5], s: 1.2 },
+    bmi: { p: [1.4, 1.6, 0], r: [0.4, 0.7, 0.5], s: 1.2 },
     quiz: { p: [1.5, 1.5, 0], r: [1, 1.2, 0.8], s: 1 },
   },
   tall: {
@@ -75,15 +75,15 @@ export const barbellPoses: ActorPoses = {
   },
 };
 
-/** Environment brightness per stage. Low where text crosses the objects. */
+/** Environment brightness per stage. Even, so the pale equipment stays quiet behind dark text. */
 export const lightLevels: Record<Stage, number> = {
   home: 1,
-  creed: 0.55,
-  transformations: 0.5,
-  bmi: 0.6,
-  quiz: 0.95,
-  contact: 0.55,
-  coaching: 0.5,
-  about: 0.5,
-  footer: 0.9,
+  creed: 1,
+  transformations: 1,
+  bmi: 1,
+  quiz: 1,
+  contact: 1,
+  coaching: 1,
+  about: 1,
+  footer: 1,
 };

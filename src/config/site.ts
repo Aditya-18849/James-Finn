@@ -72,12 +72,34 @@ export const gym = {
 
 /** Leave a photo as null and a clearly labelled frame is shown in its place. */
 export const photos: {
-  hero: ImageAsset | null;
+  hero: { wide: ImageAsset; tall: ImageAsset } | null;
   portrait: ImageAsset | null;
 } = {
-  /** Best as a cut-out or dark-background shot, subject to the right */
-  hero: null,
-  portrait: null,
+  /**
+   * Fills the whole first screen. James's own portrait from his PureGym
+   * profile, with only the plain wall behind him extended. `wide` needs clear
+   * space on the left for the headline, `tall` is for phones held upright.
+   */
+  hero: {
+    wide: {
+      src: "/photos/james/hero-wide.webp",
+      alt: "James Finn smiling, in a teal PureGym top",
+      width: 2934,
+      height: 1630,
+    },
+    tall: {
+      src: "/photos/james/hero-tall.webp",
+      alt: "James Finn smiling, in a teal PureGym top",
+      width: 1060,
+      height: 1630,
+    },
+  },
+  portrait: {
+    src: "/photos/james/portrait.webp",
+    alt: "Portrait of James Finn",
+    width: 1040,
+    height: 1300,
+  },
 };
 
 /**
@@ -110,11 +132,11 @@ export const demoGallery: DemoCard[] = [
     title: "Start with a plan",
     text: "Your goal, your week and your starting point come first. Then the work has somewhere to go.",
     before: {
-      src: "/photos/demo/plan.webp",
+      src: "/photos/gallery/plan.webp",
       alt: "A trainer and a woman sitting in a gym, looking over a training plan",
     },
     after: {
-      src: "/photos/demo/lift.webp",
+      src: "/photos/gallery/lift.webp",
       alt: "The same woman setting up a deadlift while the trainer watches",
     },
     beforeLabel: "The plan",
@@ -126,11 +148,11 @@ export const demoGallery: DemoCard[] = [
     title: "Know what to do next",
     text: "Clear instruction before the set. Close attention while you do it.",
     before: {
-      src: "/photos/demo/advice.webp",
+      src: "/photos/gallery/advice.webp",
       alt: "A trainer explaining an exercise to a woman in a busy gym",
     },
     after: {
-      src: "/photos/demo/work.webp",
+      src: "/photos/gallery/work.webp",
       alt: "A trainer kneeling beside a woman as she uses a leg press",
     },
     beforeLabel: "The advice",
@@ -142,11 +164,11 @@ export const demoGallery: DemoCard[] = [
     title: "Turn up again",
     text: "One session changes very little. A long row of ordinary ones changes a lot.",
     before: {
-      src: "/photos/demo/rep-hard.webp",
+      src: "/photos/gallery/rep-hard.webp",
       alt: "A man in a woolly hat grimacing through a dip on outdoor bars",
     },
     after: {
-      src: "/photos/demo/rep-next.webp",
+      src: "/photos/gallery/rep-next.webp",
       alt: "The same man smiling on the next dip",
     },
     beforeLabel: "Hard rep",
@@ -158,11 +180,11 @@ export const demoGallery: DemoCard[] = [
     title: "Add a little, often",
     text: "Nobody starts with a full bar. Small, planned increases are what fill it.",
     before: {
-      src: "/photos/demo/squat-down.webp",
+      src: "/photos/gallery/squat-down.webp",
       alt: "A woman at the bottom of a barbell squat, seen from behind",
     },
     after: {
-      src: "/photos/demo/squat-up.webp",
+      src: "/photos/gallery/squat-up.webp",
       alt: "A woman standing tall with a barbell across her back",
     },
     beforeLabel: "Down",

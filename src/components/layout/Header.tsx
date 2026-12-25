@@ -44,7 +44,7 @@ export function Header() {
   return (
     <header
       data-solid={solid || !onHome}
-      className="fixed inset-x-0 top-0 z-50 transition-colors duration-500 data-[solid=true]:bg-black"
+      className="fixed inset-x-0 top-0 z-50 text-white transition-colors duration-300 [--focus:#fff] data-[solid=true]:bg-paper data-[solid=true]:text-ink data-[solid=true]:[--focus:var(--color-ink)] group/head"
     >
       <div className="px-gutter flex h-(--header) items-center justify-between gap-6">
         <Link
@@ -52,10 +52,10 @@ export function Header() {
           onClick={(e) => go(e, "home")}
           className="flex min-h-11 flex-col justify-center gap-1 leading-none"
         >
-          <span className="font-display text-[1.7rem] leading-[0.8] tracking-[0.02em] text-white uppercase">
+          <span className="font-display text-[1.35rem] leading-none font-bold tracking-tight">
             {site.name}
           </span>
-          <span className="text-xs leading-none text-silver">
+          <span className="text-xs leading-none text-white/90 group-data-[solid=true]/head:text-muted">
             {site.wordmarkSub}
           </span>
         </Link>
@@ -70,14 +70,14 @@ export function Header() {
                     href={hrefFor(id)}
                     onClick={(e) => go(e, id)}
                     aria-current={current ? "true" : undefined}
-                    className="relative block px-4 py-3 text-[0.94rem] text-silver transition-colors duration-300 hover:text-white aria-[current]:text-white"
+                    className="relative block px-4 py-3 text-[0.94rem] transition-opacity duration-300 hover:opacity-100"
                   >
                     {label}
                     {current ? (
                       <motion.span
                         layoutId="nav-active"
                         transition={{ type: "spring", stiffness: 380, damping: 34 }}
-                        className="absolute inset-x-4 bottom-1.5 h-0.5 bg-white"
+                        className="absolute inset-x-4 bottom-1.5 h-0.5 rounded-full bg-current"
                       />
                     ) : null}
                   </a>
@@ -94,7 +94,7 @@ export function Header() {
               track("consultation_cta_click", { source: "header" });
               go(e, "contact");
             }}
-            className="hidden h-11 items-center rounded-[2px] bg-white px-5 pt-0.5 font-display text-lg tracking-[0.035em] text-black uppercase transition-colors duration-300 hover:bg-silver min-[350px]:flex"
+            className="hidden h-11 items-center rounded-full bg-white px-5 font-semibold text-ink transition-colors duration-300 group-data-[solid=true]/head:bg-ink group-data-[solid=true]/head:text-white hover:bg-mist group-data-[solid=true]/head:hover:bg-teal min-[350px]:flex"
           >
             Start here
           </a>
@@ -102,7 +102,7 @@ export function Header() {
             type="button"
             onClick={openMenu}
             aria-label="Open menu"
-            className="-mr-2 grid size-11 cursor-pointer place-items-center text-white lg:hidden"
+            className="-mr-2 grid size-11 cursor-pointer place-items-center lg:hidden"
           >
             <Menu aria-hidden strokeWidth={1.5} className="size-7" />
           </button>
@@ -113,11 +113,11 @@ export function Header() {
         ref={menu}
         aria-label="Menu"
         onClose={() => lockScroll(false)}
-        className="m-0 h-dvh max-h-none w-full max-w-none -translate-y-6 overflow-y-auto bg-black text-white opacity-0 transition-[opacity,translate,display,overlay] transition-discrete duration-500 ease-lift open:translate-y-0 open:opacity-100 starting:open:-translate-y-6 starting:open:opacity-0"
+        className="m-0 h-dvh max-h-none w-full max-w-none -translate-y-6 overflow-y-auto bg-paper text-ink opacity-0 [--focus:var(--color-ink)] transition-[opacity,translate,display,overlay] transition-discrete duration-500 ease-lift open:translate-y-0 open:opacity-100 starting:open:-translate-y-6 starting:open:opacity-0"
       >
         <div className="px-gutter flex min-h-full flex-col">
           <div className="flex h-(--header) shrink-0 items-center justify-between">
-            <span className="font-display text-[1.7rem] leading-none tracking-[0.02em] uppercase">
+            <span className="font-display text-[1.35rem] leading-none font-bold tracking-tight">
               {site.name}
             </span>
             <button
@@ -136,7 +136,7 @@ export function Header() {
                   <a
                     href={hrefFor(id)}
                     onClick={(e) => go(e, id)}
-                    className="display block py-2 text-[clamp(2.9rem,14.5vw,5.5rem)] text-offwhite active:text-silver"
+                    className="display block py-2 text-[clamp(2.1rem,9.5vw,4rem)] text-ink active:text-teal"
                   >
                     {label}
                   </a>
@@ -161,7 +161,7 @@ export function Header() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => track("instagram_enquiry", { source: "menu" })}
-              className="flex min-h-11 items-center gap-3 text-silver"
+              className="flex min-h-11 items-center gap-3 text-muted"
             >
               <InstagramGlyph className="size-5" />
               {contact.instagram.handle}

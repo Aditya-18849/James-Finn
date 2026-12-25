@@ -102,16 +102,16 @@ function useEquipmentKit(quality: Quality, font: string) {
         roughness: 0.27,
       }),
       cast: new THREE.MeshPhysicalMaterial({
-        color: "#3d3d3d",
-        metalness: 0.9,
-        roughness: 0.36,
-        clearcoat: 0.7,
+        color: "#e3e8e7",
+        metalness: 0,
+        roughness: 0.5,
+        clearcoat: 0.35,
         clearcoatRoughness: 0.24,
       }),
       face: new THREE.MeshPhysicalMaterial({
         ...face,
-        bumpScale: 5,
-        metalness: 0.88,
+        bumpScale: 2,
+        metalness: 0,
         roughness: 1,
       }),
       machined: new THREE.MeshPhysicalMaterial({

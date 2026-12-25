@@ -24,7 +24,7 @@ Everything below is set in [src/config/site.ts](src/config/site.ts).
 | "Book your free consultation" wording | `consultation.cta` | As briefed. Change it if consultations are not free |
 | Online and in-person prices | `programmes.online.price`, `programmes.inPerson.price` | `null`, shown as "Enquire for current pricing" |
 | 6 Week Shred | `programmes.shred.status` | `"past"`. Set to `"live"` only if James is running it, and check the price first |
-| Photographs | `photos.hero`, `photos.portrait` | `null`. The portrait shows a labelled frame |
+| Photographs | `photos.hero`, `photos.portrait` | His PureGym profile portrait. **Permission to use it here still needs confirming.** Set to `null` to remove |
 | Client transformations | `transformations`, `demoGallery` | **Demo stock photos of models, labelled as demo.** Empty `demoGallery` before launch, or add approved clients to `transformations`, which replaces them |
 | Privacy policy and terms | `src/app/privacy`, `src/app/terms` | Drafts for James to review. Remove the "Draft" line in `LegalPage.tsx` once approved |
 
@@ -68,7 +68,7 @@ Get written consent for the photos, figures and quote first. The gallery length 
 One fixed canvas sits behind the page. All equipment is built in code, so there are no model files to load. `src/components/scene/poses.ts` sets where each object sits in each section.
 
 - Phones and modest devices get a lighter version: fewer pixels, no shadows, less dust.
-- Visitors with reduced motion, data saver or no WebGL get a still image in the hero.
+- Visitors with reduced motion, data saver or no WebGL get the page without the 3D equipment. The hero photo shows for everyone.
 - Add `?3d=off`, `?3d=low` or `?3d=high` to the address to preview each one.
 
 ## Measuring conversions

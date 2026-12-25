@@ -128,7 +128,7 @@ export function CompareSlider({
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
       onPointerCancel={stop}
-      className={`group/compare relative cursor-ew-resize touch-pan-y overflow-hidden bg-charcoal select-none ${className}`}
+      className={`group/compare relative cursor-ew-resize touch-pan-y overflow-hidden bg-mist select-none ${className}`}
     >
       <Image
         src={after.src}
@@ -153,13 +153,13 @@ export function CompareSlider({
       </div>
 
       <span
-        className="pointer-events-none absolute bottom-4 left-4 rounded-[2px] bg-black/80 px-3 py-1.5 text-sm text-white transition-opacity duration-300"
+        className="pointer-events-none absolute bottom-4 left-4 rounded-full bg-black/80 px-3 py-1.5 text-sm text-white transition-opacity duration-300"
         style={{ opacity: position > 22 ? 1 : 0 }}
       >
         {beforeLabel}
       </span>
       <span
-        className="pointer-events-none absolute right-4 bottom-4 rounded-[2px] bg-white px-3 py-1.5 text-sm text-black transition-opacity duration-300"
+        className="pointer-events-none absolute right-4 bottom-4 rounded-full bg-white px-3 py-1.5 text-sm text-ink transition-opacity duration-300"
         style={{ opacity: position < 78 ? 1 : 0 }}
       >
         {afterLabel}
@@ -179,7 +179,7 @@ export function CompareSlider({
         aria-valuenow={Math.round(position)}
         aria-valuetext={`${Math.round(position)}% ${beforeLabel}, ${Math.round(100 - position)}% ${afterLabel}`}
         onKeyDown={onKeyDown}
-        className="absolute top-1/2 grid size-13 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-black shadow-[0_6px_24px_rgb(0_0_0/0.6)] transition-[scale] duration-300 ease-lift group-hover/compare:scale-110 group-data-[dragging=true]/compare:scale-90"
+        className="absolute top-1/2 grid size-13 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-ink shadow-[0_6px_24px_rgb(0_0_0/0.6)] transition-[scale] duration-300 ease-lift group-hover/compare:scale-110 group-data-[dragging=true]/compare:scale-90"
         style={{ left: `clamp(1.8rem, ${position}%, calc(100% - 1.8rem))` }}
       >
         <MoveHorizontal aria-hidden strokeWidth={1.75} className="size-5" />

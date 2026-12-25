@@ -22,7 +22,6 @@ import {
   type Pose,
 } from "./poses";
 import { sceneState, STAGES, trackStages } from "./state";
-import { makeGlow } from "./textures";
 
 export type Quality = "high" | "low";
 
@@ -166,132 +165,19 @@ function Director() {
   return null;
 }
 
-/** Soft pool of light that separates black iron from a black room. */
-function LightPool() {
-  const ref = useRef<THREE.Mesh>(null);
-  const viewport = useThree((s) => s.viewport);
-  const texture = useMemo(() => makeGlow(), []);
-  useEffect(() => () => texture.dispose(), [texture]);
-
-  useFrame(() => {
-    const m = ref.current;
-    if (!m) return;
-    const s = sceneState.stage;
-    const tall = viewport.width / viewport.height < 0.85;
-    const hero = Math.max(0, 1 - s);
-    const quiz = tall ? 0 : Math.max(0, 1 - Math.abs(s - 4));
-    const footer = Math.max(0, 1 - Math.abs(s - 8));
-    const x = hero * (tall ? 0.25 : 0.45) + quiz * 0.7;
-    const y = hero * (tall ? 0.45 : 0.3) + footer * -0.05;
-    m.position.set((x * viewport.width) / 2, (y * viewport.height) / 2, -7);
-    const material = m.material as THREE.MeshBasicMaterial;
-    material.opacity = hero * 0.42 + quiz * 0.3 + footer * 0.34;
-    m.visible = material.opacity > 0.01;
-  });
-
-  return (
-    <mesh ref={ref} scale={[19, 15, 1]}>
-      <planeGeometry />
-      <meshBasicMaterial
-        map={texture}
-        color="#a7a7a7"
-        transparent
-        depthWrite={false}
-        toneMapped={false}
-      />
-    </mesh>
-  );
-}
-
-function makeDust(count: number) {
-  const position = new Float32Array(count * 3);
-  const seed = new Float32Array(count);
-  for (let i = 0; i < count; i++) {
-    position[i * 3] = (Math.random() - 0.5) * 16;
-    position[i * 3 + 1] = (Math.random() - 0.5) * 10;
-    position[i * 3 + 2] = Math.random() * 9 - 4;
-    seed[i] = Math.random();
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute("position", new THREE.BufferAttribute(position, 3));
-  g.setAttribute("seed", new THREE.BufferAttribute(seed, 1));
-  return g;
-}
-
-const dustVertex = /* glsl */ `
-  attribute float seed;
-  uniform float uTime;
-  uniform float uScale;
-  varying float vAlpha;
-  void main() {
-    vec3 p = position;
-    p.x += sin(uTime * 0.12 + seed * 40.0) * 0.5;
-    p.y = mod(p.y + 5.0 + uTime * (0.05 + seed * 0.08), 10.0) - 5.0;
-    vec4 mv = modelViewMatrix * vec4(p, 1.0);
-    gl_Position = projectionMatrix * mv;
-    gl_PointSize = (0.012 + seed * 0.03) * uScale / -mv.z;
-    vAlpha = (0.25 + 0.75 * seed) * (0.6 + 0.4 * sin(uTime * 0.7 + seed * 60.0));
-  }
-`;
-const dustFragment = /* glsl */ `
-  uniform float uOpacity;
-  varying float vAlpha;
-  void main() {
-    float d = length(gl_PointCoord - 0.5);
-    float a = smoothstep(0.5, 0.0, d);
-    gl_FragColor = vec4(vec3(0.92), a * a * vAlpha * uOpacity);
-  }
-`;
-
-function Dust({ count }: { count: number }) {
-  const [geometry] = useState(() => makeDust(count));
-  const ref = useRef<THREE.ShaderMaterial>(null);
-  const uniforms = useMemo(
-    () => ({
-      uTime: { value: 0 },
-      uScale: { value: 1000 },
-      uOpacity: { value: 0 },
-    }),
-    [],
-  );
-  useEffect(() => () => geometry.dispose(), [geometry]);
-  useFrame(({ gl, camera }, dt) => {
-    const u = ref.current?.uniforms;
-    if (!u) return;
-    u.uTime.value += Math.min(dt, 0.05);
-    u.uScale.value =
-      gl.domElement.height / Math.tan(((camera as THREE.PerspectiveCamera).fov * Math.PI) / 360);
-    const calm = Math.min(1, Math.max(0, sceneState.stage));
-    u.uOpacity.value = lerp(0.6, 0.28, calm);
-  });
-  return (
-    <points geometry={geometry} frustumCulled={false}>
-      <shaderMaterial
-        ref={ref}
-        vertexShader={dustVertex}
-        fragmentShader={dustFragment}
-        uniforms={uniforms}
-        transparent
-        depthWrite={false}
-        blending={THREE.AdditiveBlending}
-      />
-    </points>
-  );
-}
-
-/** A dark studio with a few hard-edged softboxes for the metal to reflect. */
+/** A bright studio: pale walls with softboxes and a dark strip for edges. */
 function Studio({ quality }: { quality: Quality }) {
   return (
     <Environment resolution={quality === "high" ? 512 : 256} frames={1}>
-      <color attach="background" args={["#030303"]} />
+      <color attach="background" args={["#aeb9b7"]} />
       {/* Overhead box, long side strips, then two soft fronts */}
-      <Lightformer intensity={7} position={[0, 7, -1]} rotation-x={Math.PI / 2} scale={[10, 2.6, 1]} />
-      <Lightformer intensity={11} position={[-7, 1.5, 1]} rotation-y={Math.PI / 2} scale={[1.2, 8, 1]} />
-      <Lightformer intensity={5} position={[-6, 0, -5]} rotation-y={Math.PI / 4} scale={[2.6, 6, 1]} />
-      <Lightformer intensity={10} position={[7, 2, 0]} rotation-y={-Math.PI / 2} scale={[0.9, 9, 1]} />
-      <Lightformer intensity={2.6} position={[4.5, 3.5, 6]} rotation-y={-Math.PI * 0.8} scale={[3.6, 1.8, 1]} />
-      <Lightformer intensity={1.3} position={[-4, 0, 6.5]} rotation-y={Math.PI * 0.82} scale={[1.4, 6, 1]} />
-      <Lightformer intensity={1} position={[0, -6, 0]} rotation-x={-Math.PI / 2} scale={[10, 6, 1]} />
+      <Lightformer intensity={2.94} position={[0, 7, -1]} rotation-x={Math.PI / 2} scale={[10, 2.6, 1]} />
+      <Lightformer intensity={4.62} position={[-7, 1.5, 1]} rotation-y={Math.PI / 2} scale={[1.2, 8, 1]} />
+      <Lightformer intensity={2.1} position={[-6, 0, -5]} rotation-y={Math.PI / 4} scale={[2.6, 6, 1]} />
+      <Lightformer intensity={4.2} position={[7, 2, 0]} rotation-y={-Math.PI / 2} scale={[0.9, 9, 1]} />
+      <Lightformer intensity={1.092} position={[4.5, 3.5, 6]} rotation-y={-Math.PI * 0.8} scale={[3.6, 1.8, 1]} />
+      <Lightformer intensity={0.546} position={[-4, 0, 6.5]} rotation-y={Math.PI * 0.82} scale={[1.4, 6, 1]} />
+      <Lightformer intensity={0.42} position={[0, -6, 0]} rotation-x={-Math.PI / 2} scale={[10, 6, 1]} />
     </Environment>
   );
 }
@@ -327,7 +213,7 @@ export default function Scene({
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       resize={{ scroll: false, debounce: { scroll: 0, resize: 120 } }}
       onCreated={({ gl }) => {
-        gl.toneMapping = THREE.ACESFilmicToneMapping;
+        gl.toneMapping = THREE.NeutralToneMapping;
         gl.toneMappingExposure = 1.05;
         gl.domElement.addEventListener("webglcontextlost", (e) => {
           e.preventDefault();
@@ -346,15 +232,13 @@ export default function Scene({
         position={[7, 8, 6]}
         angle={0.5}
         penumbra={0.7}
-        intensity={420}
+        intensity={300}
         castShadow={quality === "high"}
         shadow-mapSize={[1024, 1024]}
         shadow-bias={-0.0006}
         shadow-normalBias={0.03}
       />
       <Director />
-      <LightPool />
-      <Dust count={quality === "high" ? 170 : 60} />
       <EquipmentProvider quality={quality} font={font}>
         <Actor poses={platePoses} drift={0.07} parallax={0.16} entrance={0.1}>
           <Roll axis="z" speed={-0.09}>

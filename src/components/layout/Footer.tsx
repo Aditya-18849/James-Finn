@@ -14,7 +14,7 @@ export function Footer({ closing = false }: { closing?: boolean }) {
     >
       {closing ? (
         <div className="px-gutter pt-24 md:pt-28">
-          <h2 className="display display-xl reveal max-w-[13ch] text-white">
+          <h2 className="display display-xl reveal max-w-[13ch] text-ink">
             Your next level starts with a decision.
           </h2>
           <div className="reveal mt-10">
@@ -29,13 +29,13 @@ export function Footer({ closing = false }: { closing?: boolean }) {
         </div>
       ) : null}
 
-      <div className="px-gutter mt-[clamp(18rem,70vw,24rem)] bg-linear-to-b from-transparent to-black to-25% pt-20 pb-8 md:mt-72 data-[closing=false]:mt-0" data-closing={closing}>
+      <div className="px-gutter mt-[clamp(18rem,70vw,24rem)] bg-linear-to-b from-transparent to-paper to-25% pt-20 pb-8 md:mt-72 data-[closing=false]:mt-0" data-closing={closing}>
         <div className="grid gap-x-10 gap-y-12 md:grid-cols-[1.5fr_1fr_1.2fr_1.2fr]">
           <div>
-            <p className="font-display text-3xl leading-none text-white uppercase">
+            <p className="font-display font-semibold tracking-tight text-3xl leading-none text-ink">
               {site.name} PT
             </p>
-            <p className="mt-3 max-w-[26ch] leading-relaxed text-silver">
+            <p className="mt-3 max-w-[26ch] leading-relaxed text-muted">
               Strength and physique transformation, in {site.city} and online.
             </p>
           </div>
@@ -49,14 +49,14 @@ export function Footer({ closing = false }: { closing?: boolean }) {
             </ul>
           </nav>
           <div>
-            <h3 className="font-semibold text-white">Contact James</h3>
+            <h3 className="font-semibold text-ink">Contact James</h3>
             <ul className="mt-2">
               <li>
                 <a
                   href={contact.instagram.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2.5 text-silver transition-colors hover:text-white"
+                  className="inline-flex min-h-11 items-center gap-2.5 text-muted transition-colors hover:text-ink"
                 >
                   <InstagramGlyph className="size-4.5" />
                   {contact.instagram.handle}
@@ -68,8 +68,8 @@ export function Footer({ closing = false }: { closing?: boolean }) {
             </ul>
           </div>
           <div>
-            <h3 className="font-semibold text-white">Trains clients at</h3>
-            <p className="mt-3 leading-relaxed text-silver">
+            <h3 className="font-semibold text-ink">Trains clients at</h3>
+            <p className="mt-3 leading-relaxed text-muted">
               {gym.name}
               <br />
               {gym.address}
@@ -78,21 +78,21 @@ export function Footer({ closing = false }: { closing?: boolean }) {
               href={gym.profileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-1 inline-flex min-h-11 items-center text-silver underline decoration-steel underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+              className="mt-1 inline-flex min-h-11 items-center text-muted underline decoration-line underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
             >
               Official PureGym profile
             </a>
           </div>
         </div>
-        <div className="mt-16 flex flex-col gap-x-8 gap-y-1 text-sm text-silver md:flex-row md:items-center">
+        <div className="mt-16 flex flex-col gap-x-8 gap-y-1 text-sm text-muted md:flex-row md:items-center">
           <p className="md:mr-auto">
             © {new Date().getFullYear()} {site.name}. Independent personal
             coaching. PureGym membership is separate.
           </p>
-          <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-white">
+          <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-ink">
             Privacy policy
           </Link>
-          <Link href="/terms" className="inline-flex min-h-11 items-center hover:text-white">
+          <Link href="/terms" className="inline-flex min-h-11 items-center hover:text-ink">
             Terms and conditions
           </Link>
         </div>

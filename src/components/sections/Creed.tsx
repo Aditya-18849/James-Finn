@@ -26,11 +26,11 @@ function Line({
   const color = useTransform(
     progress,
     [start, start + 0.16],
-    ["#333333", "#ffffff"],
+    ["#b3bfbd", "#101617"],
   );
   const x = useTransform(progress, [start - 0.1, start + 0.16], ["-2.5vw", "0vw"]);
   return (
-    <motion.span className="block" style={still ? { color: "#fff" } : { color, x }}>
+    <motion.span className="block" style={still ? { color: "#101617" } : { color, x }}>
       {text}
     </motion.span>
   );
@@ -51,7 +51,7 @@ export function Creed() {
       className="relative h-[165svh] motion-reduce:h-auto"
     >
       <div className="px-gutter sticky top-0 flex h-svh items-center">
-        <p className="display text-[min(12.1vw,30svh)] text-white max-md:text-[16.2vw]">
+        <p className="display text-[min(8.8vw,24svh)] text-ink max-md:text-[10.6vw]">
           {lines.map((text, i) => (
             <Line
               key={text}

@@ -1,10 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="10" fill="#050505"/>
+  <rect width="64" height="64" rx="16" fill="#00606d"/>
   <g fill="#fff">
-    <rect x="4" y="29" width="56" height="6" fill="#a7a7a7"/>
-    <rect x="12" y="20" width="7" height="24" rx="1.5"/>
-    <rect x="21" y="10" width="9" height="44" rx="1.5"/>
-    <rect x="34" y="10" width="9" height="44" rx="1.5"/>
-    <rect x="45" y="20" width="7" height="24" rx="1.5"/>
+    <path d="M23 15h7v24c0 7-4 11-11 11-3 0-5-.6-7-1.600l1.600-5.800c1.300.7 2.700 1 4 1 3.500 0 5.400-1.700 5.400-5z"/>
+    <path d="M36 15h18v6.200H43v7.600h9.600v6H43V50h-7z"/>
   </g>
 </svg>

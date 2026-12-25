@@ -50,7 +50,7 @@ const principles = [
 ];
 
 const caption = "mt-6 grid gap-x-10 gap-y-3 md:grid-cols-[1fr_1.1fr] flat:grid-cols-1";
-const title = "display text-[clamp(2rem,3.1vw,3.3rem)] text-white";
+const title = "display text-[clamp(1.5rem,2.1vw,2.2rem)] text-ink";
 
 export function Transformations() {
   const hasClients = transformations.length > 0;
@@ -58,15 +58,15 @@ export function Transformations() {
 
   const intro = (
     <div className="max-md:pb-14">
-      <h2 className="display display-xl text-white max-md:reveal pin:text-[min(10.5vw,17svh)]">
+      <h2 className="display display-xl text-ink max-md:reveal pin:text-[min(6.3vw,14svh)]">
         Progress speaks louder.
       </h2>
-      <p className="mt-7 max-w-[44ch] text-lg leading-relaxed text-pretty text-silver">
+      <p className="mt-7 max-w-[44ch] text-lg leading-relaxed text-pretty text-muted">
         Every transformation starts with a decision. Structured training,
         consistency and accountability turn that decision into progress.
       </p>
       {hasClients ? null : (
-        <p className="mt-5 max-w-[44ch] leading-relaxed text-pretty text-silver">
+        <p className="mt-5 max-w-[44ch] leading-relaxed text-pretty text-muted">
           {hasDemo
             ? "The people below are models in free stock photos, not James’s clients. His clients’ own photographs go here once he has permission to share them. Drag to compare."
             : "Client photographs appear here once James has permission to share them. Until then, these are the ideas behind the coaching. Drag to compare."}
@@ -89,19 +89,19 @@ export function Transformations() {
           <div className={caption}>
             <div>
               <h3 className={title}>{t.name}</h3>
-              <p className="mt-1 text-silver">{t.duration}</p>
+              <p className="mt-1 text-muted">{t.duration}</p>
             </div>
             <div>
               {t.testimonial ? (
-                <blockquote className="leading-relaxed text-offwhite">
+                <blockquote className="leading-relaxed text-body">
                   “{t.testimonial}”
                 </blockquote>
               ) : null}
               <dl className="mt-3 flex flex-wrap gap-x-8 gap-y-2">
                 {t.metrics.map((m) => (
                   <div key={m.label}>
-                    <dt className="text-sm text-silver">{m.label}</dt>
-                    <dd className="text-xl text-white">{m.value}</dd>
+                    <dt className="text-sm text-muted">{m.label}</dt>
+                    <dd className="text-xl text-ink">{m.value}</dd>
                   </div>
                 ))}
               </dl>
@@ -123,8 +123,8 @@ export function Transformations() {
           <div className={caption}>
             <h3 className={title}>{p.title}</h3>
             <div className="max-w-[44ch]">
-              <p className="leading-relaxed text-offwhite">{p.text}</p>
-              <p className="mt-2 text-sm text-silver">
+              <p className="leading-relaxed text-body">{p.text}</p>
+              <p className="mt-2 text-sm text-muted">
                 {"credit" in p
                   ? `Stock photo, not a client result. ${p.credit} / Unsplash`
                   : "Illustration, not a client result."}
@@ -136,7 +136,7 @@ export function Transformations() {
 
   const outro = (
     <div className="max-md:pt-8">
-      <p className="display display-xl text-white pin:text-[min(10.5vw,17svh)]">
+      <p className="display display-xl text-ink pin:text-[min(6.3vw,14svh)]">
         Your progress could be next.
       </p>
       <div className="mt-9">
